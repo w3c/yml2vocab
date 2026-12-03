@@ -54,6 +54,7 @@
         "@exodus/schemasafe" : "npm:@exodus/schemasafe@^1.3.0",
         "jsdom"              : "npm:jsdom@^26.0.0",
         "js-beautify"        : "npm:js-beautify@^1.15.4",
-        "editorconfig"       : "npm:editorconfig@^3.0.1"
+        "editorconfig"       : "npm:editorconfig@^3.0.1",
+        "canonicalize"       : "npm:canonicalize@^5.1.0"
     }
 }

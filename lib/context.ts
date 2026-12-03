@@ -9,6 +9,7 @@
 import { type Vocab, global, Container, type RDFProperty, type RDFClass } from './common';
 import { RDFTermFactory }                                                 from './factory';
 import { beautify }                                                       from './beautify';
+import canonicalize                                                       from 'canonicalize';
 
 
 // Just to get an extra help from TS if I mistype something...
@@ -295,7 +296,8 @@ export function toContext(vocab: Vocab): string {
     })();
 
     // Done... just turn the result into bona fide (and readable) json
-    const final_jsonld = JSON.stringify({ "@context": final_context });
+    // const final_jsonld = JSON.stringify({ "@context": final_context });
+    const final_jsonld = canonicalize({ "@context": final_context });
     const nice_jsonld = beautify(final_jsonld, "jsonld");
     return nice_jsonld;
 }
