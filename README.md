@@ -22,12 +22,13 @@
     - [1.4.1 General Mermaid data — the `mermaid` block](#141-general-mermaid-data--the-mermaid-block)
     - [1.4.2 Class/property/individual term entries for the generated mermaid diagram](#142-classpropertyindividual-term-entries-for-the-generated-mermaid-diagram)
     - [1.4.2 Templating the mermaid diagram](#142-templating-the-mermaid-diagram)
-  - [1.5. Formatting the HTML output](#15-formatting-the-html-output)
-    - [1.5.1. HTML templating](#151-html-templating)
-    - [1.5.2 Output control via `<meta>`](#152-output-control-via-meta)
-      - [1.5.2.1 Grouping individuals](#1521-grouping-individuals)
-      - [1.5.2.2 Control of a JSON-LD playground reference for examples](#1522-control-of-a-json-ld-playground-reference-for-examples)
-        - [1.5.2.2.1 Styling the JSON-LD playground button](#15221-styling-the-json-ld-playground-button)
+  - [1.5 Formatting the output files](#15-formatting-the-output-files)
+  - [1.6. Formatting the HTML output](#16-formatting-the-html-output)
+    - [1.6.1. HTML templating](#161-html-templating)
+    - [1.6.2 Output control via `<meta>`](#162-output-control-via-meta)
+      - [1.6.2.1 Grouping individuals](#1621-grouping-individuals)
+      - [1.6.2.2 Control of a JSON-LD playground reference for examples](#1622-control-of-a-json-ld-playground-reference-for-examples)
+        - [1.6.2.2.1 Styling the JSON-LD playground button](#16221-styling-the-json-ld-playground-button)
 - [2. Installation and use](#2-installation-and-use)
   - [2.1. Running the script on a command line](#21-running-the-script-on-a-command-line)
     - [2.1.1. NPM + node.js](#211-npm--nodejs)
@@ -850,6 +851,7 @@ yields the JSON-LD `@context`
     </tbody>
 </table>
 
+
 ## 1.4 Mermaid diagrams
 
 ### 1.4.1 General Mermaid data — the `mermaid` block
@@ -985,19 +987,23 @@ classDiagram
 The `<<VOCAB>>>` string is replaced by the generated mermaid statements, and the other template strings are replaced by the values for theme, layout, look, and directions, respectively. The extra statements
 are added to the end of the generated statements.
 
-## 1.5. Formatting the HTML output
+## 1.5 Formatting the output files
 
 Some efforts are made to make the output files (HTML, JSON-LD, Turtle, YAML-LD, or Mermaid) properly formatted to make them readable. A subset of the [`editorconfig`](https://spec.editorconfig.org) facilities are also taken into account. Namely, if an `.editorconfig` file is found, the following supported pairs are used (with the default values in parenthesis):
 
 - `indent_style` (`space`)
 - `insert_final_newline` (`false`)
-- `indent_size` (4)
+- `indent_size` (2)
 - `max_line_length` (0)
 - `end_of_line` (`lf`)
 
 See the [`.editorconfig`](https://spec.editorconfig.org/#supported-pairs) for further details.
 
-### 1.5.1. HTML templating
+As a further measure for readability, the generated context file is JCS canonicalized before pretty printing. This makes it easier to compare subsequent versions of the context file, if necessary.
+
+## 1.6. Formatting the HTML output
+
+### 1.6.1. HTML templating
 
 The generation of the HTML output requires an HTML Template file. This can either be a complete HTML file or an HTML fragment (within a `<section>` or  `<div>`). The template should contain some specific HTML elements with predefined identifier values (i.e., `id` attribute values); the yml2vocab fills the respective content within those HTML elements. Each term is put into its own section, with the terms' `id` value serving both as the section header and its element identifiers. The content of the section is an HTML definition list with a human readable version of the vocabulary term data.
 
@@ -1037,7 +1043,7 @@ The template may contain CSS to provide a proper presentation in HTML; please lo
 
 The `reserved` and `deprecated` section are filled with terms that have been labelled as `reserved`, resp. `deprecated`, using the `status` key in the term's defining block. If no `reserved` or `deprecated` entries are defined, the respective sections will be removed from the resulting HTML. Similarly, if no alternate context files are specified, the `<ul id=contexts>` entry is removed.
 
-### 1.5.2 Output control via `<meta>`
+### 1.6.2 Output control via `<meta>`
 
 Further control over the HTML output is provided via `meta` elements in the header, whose name carry a `y2v:` prefix. These elements configure the generation, and are removed from the generated document. If a setting is missing, the corresponding feature is off.
 
@@ -1049,7 +1055,7 @@ The following `meta` entries are defined:
 | `y2v:group-individuals`  | `true`             | Gathers the individuals into a subsection per type, instead of listing them consecutively |
 | `y2v:jsonld-playground`  | URL template       | Adds a button next to each example, referring to a playground or viewer at that URL |
 
-#### 1.5.2.1 Grouping individuals
+#### 1.6.2.1 Grouping individuals
 
 The `y2v:group-individuals` setting introduces, within the sections on individuals, a subsection per type (or per combination of types), listing the individuals that refer to it:
 
@@ -1060,7 +1066,7 @@ The `y2v:group-individuals` setting introduces, within the sections on individua
 Only the value `true` switches the grouping on; without the element the individuals follow one another, as all other terms do. The links to the individuals of a class, shown in the class sections, are generated either way.
 
 
-#### 1.5.2.2 Control of a JSON-LD playground reference for examples
+#### 1.6.2.2 Control of a JSON-LD playground reference for examples
 
 With `y2v:jsonld-playground` the `content` value is the URL of a playground or JSON-LD viewer, in which `{jsonld}` is replaced by the URL encoded example (see the `example` key).
 As an example, to use the [JSON-LD Playground](https://json-ld.org/playground), the `meta` element may be:
@@ -1077,7 +1083,7 @@ As another example, to use [SoWasm](https://perso.liris.cnrs.fr/pierre-antoine.c
 
 Whichever viewer is used, the button text always reads “Open in JSON-LD Playground”. The script only generates the markup for the button; placing it is up to the template's CSS, see [Styling the JSON-LD Playground button](#1311-styling-the-json-ld-playground-button) below.
 
-##### 1.5.2.2.1 Styling the JSON-LD playground button
+##### 1.6.2.2.1 Styling the JSON-LD playground button
 
 The script generates the markup for the “Open in JSON-LD Playground” button, but not its presentation. Each example is wrapped as follows:
 

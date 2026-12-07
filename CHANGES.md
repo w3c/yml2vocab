@@ -2,6 +2,10 @@
 
 This list does not include all the tiny, e.g., editorial changes, only the changes in the features and more important bug issues.
 
+## Version 1.13.1
+
+- Context files are run through a canonicalize step before pretty print.
+
 ## Version 1.13.0
 
 - Added the `scope` property to individuals, listing properties; the individual is added as part of the property context(s). Unless the `vocab` value is used in lieu of a property name, the individual does not appear in the top level context. See https://github.com/w3c/yml2vocab/issues/65.
