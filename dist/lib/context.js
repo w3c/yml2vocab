@@ -10,6 +10,7 @@ exports.toContext = toContext;
 const common_1 = require("./common");
 const factory_1 = require("./factory");
 const beautify_1 = require("./beautify");
+const canonicalize_1 = require("canonicalize");
 // Minor utility: return the full URL for a prefix
 function prefix_url(prefix, vocab) {
     if (!prefix) {
@@ -278,7 +279,17 @@ function toContext(vocab) {
         }
     })();
     // Done... just turn the result into bona fide (and readable) json
-    const final_jsonld = JSON.stringify({ "@context": final_context });
+    const final_jsonld = (() => {
+        // this is really a defense against typechecking; in reality
+        // jcs is never undefined...
+        const jcs = (0, canonicalize_1.default)({ "@context": final_context });
+        if (jcs === undefined) {
+            return JSON.stringify({ "@context": final_context });
+        }
+        else {
+            return jcs;
+        }
+    })();
     const nice_jsonld = (0, beautify_1.beautify)(final_jsonld, "jsonld");
     return nice_jsonld;
 }

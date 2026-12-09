@@ -1,5 +1,5 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.0</title><meta name="description" content="Documentation for Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script><script async src="assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="index.html" class="title">Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.0</a>
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.1</title><meta name="description" content="Documentation for Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script><script async src="assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.1</a>
 <div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
 <div id="tsd-search-status" aria-live="polite" aria-atomic="true">
@@ -7,7 +7,7 @@
 <div class="container container-main">
 <div class="col-content">
 <div class="tsd-page-title">
-<h1>Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.0</h1></div>
+<h1>Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.1</h1></div>
 <div class="tsd-panel tsd-typography"><ul>
 <li><a href="#1-generate-rdfs-vocabulary-files-from-yaml">1. Generate RDFS vocabulary files from YAML</a>
 <ul>
@@ -47,15 +47,16 @@
 <li><a href="#142-templating-the-mermaid-diagram">1.4.2 Templating the mermaid diagram</a></li>
 </ul>
 </li>
-<li><a href="#15-formatting-the-html-output">1.5. Formatting the HTML output</a>
+<li><a href="#15-formatting-the-output-files">1.5 Formatting the output files</a></li>
+<li><a href="#16-formatting-the-html-output">1.6. Formatting the HTML output</a>
 <ul>
-<li><a href="#151-html-templating">1.5.1. HTML templating</a></li>
-<li><a href="#152-output-control-via-meta">1.5.2 Output control via <code>&lt;meta&gt;</code></a>
+<li><a href="#161-html-templating">1.6.1. HTML templating</a></li>
+<li><a href="#162-output-control-via-meta">1.6.2 Output control via <code>&lt;meta&gt;</code></a>
 <ul>
-<li><a href="#1521-grouping-individuals">1.5.2.1 Grouping individuals</a></li>
-<li><a href="#1522-control-of-a-json-ld-playground-reference-for-examples">1.5.2.2 Control of a JSON-LD playground reference for examples</a>
+<li><a href="#1621-grouping-individuals">1.6.2.1 Grouping individuals</a></li>
+<li><a href="#1622-control-of-a-json-ld-playground-reference-for-examples">1.6.2.2 Control of a JSON-LD playground reference for examples</a>
 <ul>
-<li><a href="#15221-styling-the-json-ld-playground-button">1.5.2.2.1 Styling the JSON-LD playground button</a></li>
+<li><a href="#16221-styling-the-json-ld-playground-button">1.6.2.2.1 Styling the JSON-LD playground button</a></li>
 </ul>
 </li>
 </ul>
@@ -857,17 +858,19 @@ vocabulary diagrams may need more control.</p>
 
 <p>The <code>&lt;&lt;VOCAB&gt;&gt;&gt;</code> string is replaced by the generated mermaid statements, and the other template strings are replaced by the values for theme, layout, look, and directions, respectively. The extra statements
 are added to the end of the generated statements.</p>
-<h2 id="15-formatting-the-html-output" class="tsd-anchor-link">1.5. Formatting the HTML output<a href="#15-formatting-the-html-output" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h2 id="15-formatting-the-output-files" class="tsd-anchor-link">1.5 Formatting the output files<a href="#15-formatting-the-output-files" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>Some efforts are made to make the output files (HTML, JSON-LD, Turtle, YAML-LD, or Mermaid) properly formatted to make them readable. A subset of the <a href="https://spec.editorconfig.org"><code>editorconfig</code></a> facilities are also taken into account. Namely, if an <code>.editorconfig</code> file is found, the following supported pairs are used (with the default values in parenthesis):</p>
 <ul>
 <li><code>indent_style</code> (<code>space</code>)</li>
 <li><code>insert_final_newline</code> (<code>false</code>)</li>
-<li><code>indent_size</code> (4)</li>
+<li><code>indent_size</code> (2)</li>
 <li><code>max_line_length</code> (0)</li>
 <li><code>end_of_line</code> (<code>lf</code>)</li>
 </ul>
 <p>See the <a href="https://spec.editorconfig.org/#supported-pairs"><code>.editorconfig</code></a> for further details.</p>
-<h3 id="151-html-templating" class="tsd-anchor-link">1.5.1. HTML templating<a href="#151-html-templating" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>As a further measure for readability, the generated context file is JCS canonicalized before pretty printing. This makes it easier to compare subsequent versions of the context file, if necessary.</p>
+<h2 id="16-formatting-the-html-output" class="tsd-anchor-link">1.6. Formatting the HTML output<a href="#16-formatting-the-html-output" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="161-html-templating" class="tsd-anchor-link">1.6.1. HTML templating<a href="#161-html-templating" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p>The generation of the HTML output requires an HTML Template file. This can either be a complete HTML file or an HTML fragment (within a <code>&lt;section&gt;</code> or  <code>&lt;div&gt;</code>). The template should contain some specific HTML elements with predefined identifier values (i.e., <code>id</code> attribute values); the yml2vocab fills the respective content within those HTML elements. Each term is put into its own section, with the terms' <code>id</code> value serving both as the section header and its element identifiers. The content of the section is an HTML definition list with a human readable version of the vocabulary term data.</p>
 <p>The required <code>id</code> values, and the containing elements, are as follows:</p>
 <table>
@@ -1009,7 +1012,7 @@ are added to the end of the generated statements.</p>
 <p>If an element is missing, the content is ignored by the script.</p>
 <p>The template may contain CSS to provide a proper presentation in HTML; please look at the example template for a suitable CSS for the classes generated by the script.</p>
 <p>The <code>reserved</code> and <code>deprecated</code> section are filled with terms that have been labelled as <code>reserved</code>, resp. <code>deprecated</code>, using the <code>status</code> key in the term's defining block. If no <code>reserved</code> or <code>deprecated</code> entries are defined, the respective sections will be removed from the resulting HTML. Similarly, if no alternate context files are specified, the <code>&lt;ul id=contexts&gt;</code> entry is removed.</p>
-<h3 id="152-output-control-via" class="tsd-anchor-link">1.5.2 Output control via <code>&lt;meta&gt;</code><a href="#152-output-control-via" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 id="162-output-control-via" class="tsd-anchor-link">1.6.2 Output control via <code>&lt;meta&gt;</code><a href="#162-output-control-via" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p>Further control over the HTML output is provided via <code>meta</code> elements in the header, whose name carry a <code>y2v:</code> prefix. These elements configure the generation, and are removed from the generated document. If a setting is missing, the corresponding feature is off.</p>
 <p>The following <code>meta</code> entries are defined:</p>
 <table>
@@ -1033,13 +1036,13 @@ are added to the end of the generated statements.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="1521-grouping-individuals" class="tsd-anchor-link">1.5.2.1 Grouping individuals<a href="#1521-grouping-individuals" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<h4 id="1621-grouping-individuals" class="tsd-anchor-link">1.6.2.1 Grouping individuals<a href="#1621-grouping-individuals" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <p>The <code>y2v:group-individuals</code> setting introduces, within the sections on individuals, a subsection per type (or per combination of types), listing the individuals that refer to it:</p>
 <pre><code class="html"><span class="hl-11">&lt;</span><span class="hl-0">meta</span><span class="hl-1"> </span><span class="hl-12">name</span><span class="hl-1">=</span><span class="hl-2">&quot;y2v:group-individuals&quot;</span><span class="hl-1"> </span><span class="hl-12">content</span><span class="hl-1">=</span><span class="hl-2">&quot;true&quot;</span><span class="hl-11">/&gt;</span>
 </code><button type="button">Copy</button></pre>
 
 <p>Only the value <code>true</code> switches the grouping on; without the element the individuals follow one another, as all other terms do. The links to the individuals of a class, shown in the class sections, are generated either way.</p>
-<h4 id="1522-control-of-a-json-ld-playground-reference-for-examples" class="tsd-anchor-link">1.5.2.2 Control of a JSON-LD playground reference for examples<a href="#1522-control-of-a-json-ld-playground-reference-for-examples" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<h4 id="1622-control-of-a-json-ld-playground-reference-for-examples" class="tsd-anchor-link">1.6.2.2 Control of a JSON-LD playground reference for examples<a href="#1622-control-of-a-json-ld-playground-reference-for-examples" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <p>With <code>y2v:jsonld-playground</code> the <code>content</code> value is the URL of a playground or JSON-LD viewer, in which <code>{jsonld}</code> is replaced by the URL encoded example (see the <code>example</code> key).
 As an example, to use the <a href="https://json-ld.org/playground">JSON-LD Playground</a>, the <code>meta</code> element may be:</p>
 <pre><code class="html"><span class="hl-11">&lt;</span><span class="hl-0">meta</span><span class="hl-1"> </span><span class="hl-12">name</span><span class="hl-1">=</span><span class="hl-2">&quot;y2v:jsonld-playground&quot;</span><span class="hl-1"> </span><span class="hl-12">content</span><span class="hl-1">=</span><span class="hl-2">&quot;https://json-ld.org/playground#json-ld={jsonld}</span><span class="hl-3">&amp;amp;</span><span class="hl-2">startTab=tab-expand&quot;</span><span class="hl-11">/&gt;</span>
@@ -1050,7 +1053,7 @@ As an example, to use the <a href="https://json-ld.org/playground">JSON-LD Playg
 </code><button type="button">Copy</button></pre>
 
 <p>Whichever viewer is used, the button text always reads “Open in JSON-LD Playground”. The script only generates the markup for the button; placing it is up to the template's CSS, see <a href="#1311-styling-the-json-ld-playground-button">Styling the JSON-LD Playground button</a> below.</p>
-<h5 id="15221-styling-the-json-ld-playground-button" class="tsd-anchor-link">1.5.2.2.1 Styling the JSON-LD playground button<a href="#15221-styling-the-json-ld-playground-button" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h5>
+<h5 id="16221-styling-the-json-ld-playground-button" class="tsd-anchor-link">1.6.2.2.1 Styling the JSON-LD playground button<a href="#16221-styling-the-json-ld-playground-button" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h5>
 <p>The script generates the markup for the “Open in JSON-LD Playground” button, but not its presentation. Each example is wrapped as follows:</p>
 <pre><code class="html"><span class="hl-11">&lt;</span><span class="hl-0">div</span><span class="hl-1"> </span><span class="hl-12">class</span><span class="hl-1">=</span><span class="hl-2">&quot;example-with-playground&quot;</span><span class="hl-11">&gt;</span><br/><span class="hl-1">  </span><span class="hl-11">&lt;</span><span class="hl-0">pre</span><span class="hl-1"> </span><span class="hl-12">class</span><span class="hl-1">=</span><span class="hl-2">&quot;example prettyprint language-json&quot;</span><span class="hl-1"> </span><span class="hl-12">title</span><span class="hl-1">=</span><span class="hl-2">&quot;…&quot;</span><span class="hl-11">&gt;</span><span class="hl-1">…</span><span class="hl-11">&lt;/</span><span class="hl-0">pre</span><span class="hl-11">&gt;</span><br/><span class="hl-1">  </span><span class="hl-11">&lt;</span><span class="hl-0">a</span><span class="hl-1"> </span><span class="hl-12">href</span><span class="hl-1">=</span><span class="hl-2">&quot;…&quot;</span><span class="hl-1"> </span><span class="hl-12">target</span><span class="hl-1">=</span><span class="hl-2">&quot;_blank&quot;</span><span class="hl-1"> </span><span class="hl-12">rel</span><span class="hl-1">=</span><span class="hl-2">&quot;noopener noreferrer&quot;</span><span class="hl-1"> </span><span class="hl-12">class</span><span class="hl-1">=</span><span class="hl-2">&quot;jsonld-playground-button&quot;</span><span class="hl-11">&gt;</span><span class="hl-1">Open in JSON-LD Playground</span><span class="hl-11">&lt;/</span><span class="hl-0">a</span><span class="hl-11">&gt;</span><br/><span class="hl-11">&lt;/</span><span class="hl-0">div</span><span class="hl-11">&gt;</span>
 </code><button type="button">Copy</button></pre>
@@ -1194,18 +1197,19 @@ As an example, to use the <a href="https://json-ld.org/playground">JSON-LD Playg
 <li><a href="#141-general-mermaid-data-the--block"><span>1.4.1 <wbr/>General <wbr/>Mermaid data — the  block</span></a></li>
 <li><a href="#142-classpropertyindividual-term-entries-for-the-generated-mermaid-diagram"><span>1.4.2 <wbr/>Class/property/individual term entries for the generated mermaid diagram</span></a></li>
 <li><a href="#142-templating-the-mermaid-diagram"><span>1.4.2 <wbr/>Templating the mermaid diagram</span></a></li></ul></li>
-<li><a href="#15-formatting-the-html-output"><span>1.5. <wbr/>Formatting the <wbr/>HTML output</span></a></li>
+<li><a href="#15-formatting-the-output-files"><span>1.5 <wbr/>Formatting the output files</span></a></li>
+<li><a href="#16-formatting-the-html-output"><span>1.6. <wbr/>Formatting the <wbr/>HTML output</span></a></li>
 <li>
 <ul>
-<li><a href="#151-html-templating"><span>1.5.1. <wbr/>HTML templating</span></a></li>
-<li><a href="#152-output-control-via"><span>1.5.2 <wbr/>Output control via </span></a></li>
+<li><a href="#161-html-templating"><span>1.6.1. <wbr/>HTML templating</span></a></li>
+<li><a href="#162-output-control-via"><span>1.6.2 <wbr/>Output control via </span></a></li>
 <li>
 <ul>
-<li><a href="#1521-grouping-individuals"><span>1.5.2.1 <wbr/>Grouping individuals</span></a></li>
-<li><a href="#1522-control-of-a-json-ld-playground-reference-for-examples"><span>1.5.2.2 <wbr/>Control of a <wbr/>JSON-<wbr/>LD playground reference for examples</span></a></li>
+<li><a href="#1621-grouping-individuals"><span>1.6.2.1 <wbr/>Grouping individuals</span></a></li>
+<li><a href="#1622-control-of-a-json-ld-playground-reference-for-examples"><span>1.6.2.2 <wbr/>Control of a <wbr/>JSON-<wbr/>LD playground reference for examples</span></a></li>
 <li>
 <ul>
-<li><a href="#15221-styling-the-json-ld-playground-button"><span>1.5.2.2.1 <wbr/>Styling the <wbr/>JSON-<wbr/>LD playground button</span></a></li></ul></li></ul></li></ul></li></ul><a href="#2-installation-and-use"><span>2. <wbr/>Installation and use</span></a>
+<li><a href="#16221-styling-the-json-ld-playground-button"><span>1.6.2.2.1 <wbr/>Styling the <wbr/>JSON-<wbr/>LD playground button</span></a></li></ul></li></ul></li></ul></li></ul><a href="#2-installation-and-use"><span>2. <wbr/>Installation and use</span></a>
 <ul>
 <li><a href="#21-running-the-script-on-a-command-line"><span>2.1. <wbr/>Running the script on a command line</span></a></li>
 <li>
@@ -1223,7 +1227,7 @@ As an example, to use the <a href="https://json-ld.org/playground">JSON-LD Playg
 <ul>
 <li><a href="#31-content-of-the-directory"><span>3.1. <wbr/>Content of the directory</span></a></li></ul><a href="#4-acknowledgement"><span>4. <wbr/>Acknowledgement</span></a></div></details></div>
 <div class="site-menu">
-<nav class="tsd-navigation"><a href="modules.html">Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.0</a>
+<nav class="tsd-navigation"><a href="modules.html">Converter of vocabulary in YAML format into Turtle/JSON-LD/HTML+RDFa - v1.13.1</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
 <li>Loading...</li></ul></nav></div></div></div><footer></footer>
 <div class="overlay"></div></body></html>

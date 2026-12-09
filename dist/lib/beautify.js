@@ -97,7 +97,7 @@ function getEditorConfigOptions(suffix) {
             eol,
             indent_with_tabs: (config.indent_style === 'tab'),
             end_with_newline: (config.insert_final_newline === true),
-            indent_size: (config.indent_size && typeof config.indent_size === 'number' ? config.indent_size : 4),
+            indent_size: (config.indent_size && typeof config.indent_size === 'number' ? config.indent_size : 2),
             wrap_line_length: (config.max_line_length && typeof config.max_line_length === 'number' ? config.max_line_length : 0)
         };
         configOptions[suffix] = output;
