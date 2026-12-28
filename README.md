@@ -735,6 +735,13 @@ json_ld:
             <td>No</td>
         </tr>
         <tr>
+            <td><code>property_context</code></td>
+            <td>Either a single URL or an array thereof.</td>
+            <td>
+                Addition to the <code>property_scope</code> key behavior: the <a href="https://www.w3.org/TR/json-ld11/#dfn-property-scoped-context">property scoped context</a> may include an reference to an external context. This key may appear with or without a <code>property_scope</code> key; in the latter case the property scope context only refers to an external context.
+            </td>
+        </tr>
+        <tr>
             <td><code>range</code></td>
             <td><code>vocab</code></td>
             <td>
@@ -781,14 +788,25 @@ property:
     scope: A
     property_scope: B
 
+  - id: forAtoBwithRef
+    comment: the property appears "within" A, has a property scoped context and reference an external one
+    scope: A
+    property_scope: B
+    property_context: https://example.org/1
+
+  - id: forAwithRef
+    comment: the property appears "within" A, has a property scoped context and reference an external one
+    scope: A
+    property_context: https://example.org/2
+
   - id: forB1
-    # it will appear in the property scoped context of forAtoB
+    # it will appear in the property scoped context of forAtoB and forAtoBwithRef
     comment: the property is defined for B
     range: xsd:string
     scope: B
 
   - id: forB2
-    # it will appear in the property scoped context of forAtoB
+    # it will appear in the property scoped context of forAtoB and forAtoBwithRef
     comment: the property is defined for B
     range: URL
     scope: B
@@ -818,7 +836,24 @@ yields the JSON-LD `@context`
                             "@type": "@id"
                         }
                     }
-                }
+                },
+                "forAtoBwithRef": {
+                    "@id": "https://example.org#forAtoBwithRef",
+                    "@context": ["https://example.org/1",{
+                        "forB1": {
+                            "@id": "https://example.org#forB1",
+                            "@type": "http://www.w3.org/2001/XMLSchema#string"
+                        },
+                        "forB2": {
+                            "@id": "https://example.org#forB2",
+                            "@type": "@id"
+                        }
+                    }]
+                },
+                "forAwithRef": {
+                    "@id": "https://example.org#forAwithRef",
+                    "@context": "https://example.org/2"
+                 }
             }
         }
     }

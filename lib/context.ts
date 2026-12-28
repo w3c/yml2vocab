@@ -11,10 +11,9 @@ import { RDFTermFactory }                                                 from '
 import { beautify }                                                       from './beautify';
 import canonicalize                                                       from 'canonicalize';
 
-
-// Just to get an extra help from TS if I mistype something...
+type ContextValue = string | boolean | Context | (string | Context)[] | null;
 interface Context {
-    [index: string]: string | string[] | Context | boolean | null  ;
+    [index: string]: ContextValue;
 }
 
 // Minor utility: return the full URL for a prefix
@@ -63,12 +62,25 @@ export function toContext(vocab: Vocab): string {
                 // the incoming string is the class id, should be ignored
                 output = { "@id" : url }
             } else {
+                if (property.property_context.length !== 0) {
+                    // The context should be
+                    const existing_context = property_scoped_context["@context"] ?? {};
+                    if (typeof existing_context === "object" && !Array.isArray(existing_context)) {
+                        // This is only for TS, it should not occur in practice...
+                        property_scoped_context["@context"] = [...property.property_context, existing_context]
+                    }
+                }
                 if (property.type_vocab) {
                     property_scoped_context["@type"] = "@vocab";
                 }
                 property_scoped_context["@id"] = url;
                 output = property_scoped_context;
             }
+        } else if (property.property_context.length !== 0) {
+            output = {
+                "@context": property.property_context.length === 1 ? property.property_context[0] : property.property_context,
+                "@id": url,
+            };
         } else {
             output = { "@id" : url };
             if (forClass && RDFTermFactory.includesCurie(property.type, "owl:ObjectProperty")) {
