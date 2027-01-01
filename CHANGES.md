@@ -2,6 +2,10 @@
 
 This list does not include all the tiny, e.g., editorial changes, only the changes in the features and more important bug issues.
 
+## Version 1.14.0
+
+- Added the property context feature: referencing an external context for that property instead of, or additional to, a full blown property scope context. See https://github.com/w3c/yml2vocab/issues/64.
+
 ## Version 1.13.1
 
 - Context files are run through a canonicalize step before pretty print.
