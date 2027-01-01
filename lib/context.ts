@@ -55,24 +55,25 @@ export function toContext(vocab: Vocab): string {
         // class context.
         if (property.property_scope !== undefined && RDFTermFactory.isClass(property.property_scope)) {
             const property_scoped_context = classContext(property.property_scope);
-            // A minor hack: the classContext method adds the id of the class to the context,
-            // which is not what is needed in a property scoped context. This
-            // should be overwritten. A bit hacky but, oh well...
             if (typeof property_scoped_context === "string") {
                 // the incoming string is the class id, should be ignored
                 output = { "@id" : url }
             } else {
+                // If a property context references are also defined, it has to be added
+                // to the final structure, alongside the property scoped context
                 if (property.property_context.length !== 0) {
-                    // The context should be
                     const existing_context = property_scoped_context["@context"] ?? {};
                     if (typeof existing_context === "object" && !Array.isArray(existing_context)) {
                         // This is only for TS, it should not occur in practice...
-                        property_scoped_context["@context"] = [...property.property_context, existing_context]
+                        property_scoped_context["@context"] = [...property.property_context, existing_context];
                     }
                 }
                 if (property.type_vocab) {
                     property_scoped_context["@type"] = "@vocab";
                 }
+                // A minor hack: the classContext method adds the id of the class to the context,
+                // which is not what is needed in a property scoped context. This
+                // should be overwritten. A bit hacky but, oh well...
                 property_scoped_context["@id"] = url;
                 output = property_scoped_context;
             }
