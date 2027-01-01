@@ -214,6 +214,9 @@ const vocabSchema = `{
                             "property_scope" : {
                                 "type": "string"
                             },
+                            "property_context" : {
+                                "$ref": "#/$defs/StringOrArrayOfStrings"
+                            },
                             "context_null" : {
                                 "type" : "boolean"
                             },

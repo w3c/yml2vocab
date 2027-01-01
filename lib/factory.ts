@@ -189,17 +189,18 @@ export class RDFTermFactory {
     property(index: string): RDFProperty {
         const curie = createCurie(index);
         const extras = {
-            subPropertyOf  : [] as RDFProperty[],
-            scope          : [] as RDFClass[],
-            top_scope      : false,
-            domain         : [] as RDFClass[],
-            range          : [] as RDFTerm[],
-            context_null   : false,
-            dataset        : false,
-            type_vocab     : false,
-            strongURL      : false,
-            term_type      : TermType.property,
-            mermaid        : true,
+            subPropertyOf    : [] as RDFProperty[],
+            scope            : [] as RDFClass[],
+            top_scope        : false,
+            domain           : [] as RDFClass[],
+            range            : [] as RDFTerm[],
+            property_context : [] as string[],
+            context_null     : false,
+            dataset          : false,
+            type_vocab       : false,
+            strongURL        : false,
+            term_type        : TermType.property,
+            mermaid          : true,
         }
         if (this.terms.has(curie)) {
             const output = this.terms.get(curie);
