@@ -81,10 +81,11 @@ export class StatusCounter {
  * Flags/features controlling the generated JSON-LD and JSON-LD context
  */
 export interface JSON_LD {
-    alias     ?: Record<string,string>;
-    import    ?: string | string[];
-    set_vocab ?: boolean;
-    protected ?: boolean;
+    alias      ?: Record<string,string>;
+    import     ?: string | string[];
+    set_vocab  ?: boolean;
+    protected  ?: boolean;
+    simplified ?: boolean;
 }
 
 /**
@@ -197,6 +198,11 @@ export interface GlobalData {
     protected?: boolean;
 
     /**
+     * Whether the generated context should be simplified
+     */
+    ctx_simplified: boolean;
+
+    /**
      * Mermaid specific data: direction
      */
     direction?: M_DIRECTION;
@@ -244,6 +250,7 @@ export const global: GlobalData = {
     real_curies      : [],
     aliases          : DEFAULT_ALIASES,
     import           : [],
+    ctx_simplified   : false,
     direction        : DEFAULT_M_DIRECTION,
     theme            : DEFAULT_M_THEME,
     look             : DEFAULT_M_LOOK,
@@ -313,6 +320,7 @@ export interface RawVocabEntry {
     dataset          ?: boolean;
     container        ?: Container;
     context          ?: string[];
+    simplified       ?: boolean;
     one_of           ?: string[];
     open_enumeration ?: boolean;
     pattern          ?: string;

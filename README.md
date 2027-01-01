@@ -384,7 +384,8 @@ class:
             <td>One or more terms or CURIEs</td>
             <td>
                 The RDF domain statements of the property. If several classes are specified, the statement refers to the <em>union</em> (or logical <em>disjunction</em>) of the classes.<br/>
-                When generating a JSON-LD <code>@context</code>, the property will appear in the <a href="https://www.w3.org/TR/json-ld/#scoped-contexts">scoped context</a> of each of the classes in the list.
+                When generating a JSON-LD <code>@context</code>, the property will appear in the <a href="https://www.w3.org/TR/json-ld/#scoped-contexts">scoped context</a> of each of the classes in the list
+                (unless the <code>simplified</code> value is set to <code>true</code> in the <code>json_ld</code> block).
             </td>
             <td>No</td>
         </tr>
@@ -629,6 +630,14 @@ The script is also able to generate a [`@context` file](https://www.w3.org/TR/js
             </td>
             <td>No</td>
         </tr>
+        <tr>
+            <td><code>simplified</code></td>
+            <td>boolean</td>
+            <td>
+                If the value is <code>true</code>, <a href="https://www.w3.org/TR/json-ld/#scoped-contexts">scoped contexts</a> of
+                classes and <a href="https://www.w3.org/TR/json-ld11/#dfn-property-scoped-context">property scoped context</a>
+                are not generated, to make the generated context file simpler. Default value is <code>false</code>.
+            </td>
     </tbody>
 </table>
 
@@ -731,6 +740,8 @@ json_ld:
                 <br/>If the <code>property_scope</code> is set to a Class, and other properties are defined <em>for that Class</em>,
                 these are combined as a <a href="https://www.w3.org/TR/json-ld11/#dfn-property-scoped-context">property scoped context</a>.
                 It adds a second layer of embedded contexts, as it were.
+                <br/>
+                This key is ignored if the <code>simplified</code> value is set to <code>true</code> in the <code>json_ld</code> block.
             </td>
             <td>No</td>
         </tr>
@@ -739,6 +750,8 @@ json_ld:
             <td>Either a single URL or an array thereof.</td>
             <td>
                 Addition to the <code>property_scope</code> key behavior: the <a href="https://www.w3.org/TR/json-ld11/#dfn-property-scoped-context">property scoped context</a> may include an reference to an external context. This key may appear with or without a <code>property_scope</code> key; in the latter case the property scope context only refers to an external context.
+                <br/>
+                This key is ignored if the <code>simplified</code> value is set to <code>true</code> in the <code>json_ld</code> block.
             </td>
         </tr>
         <tr>
@@ -755,10 +768,13 @@ json_ld:
             <td>One or more terms or CURIEs</td>
             <td>
                 When generating a JSON-LD <code>@context</code>, the property will appear in the <a href="https://www.w3.org/TR/json-ld/#scoped-contexts">scoped context</a> of each of the classes in the list.
-                This effect is identical, in this respect, to <code>domain</code> setting, but it does not affect the formal RDF vocabularies. <br/>This feature is especially important when using external property terms,
+                This effect is identical, in this respect, to <code>domain</code> setting, but it does not affect the formal RDF vocabularies.
+                <br/>This feature is especially important when using external property terms,
                 which should not use <code>domain</code> setting to avoid <a href="https://aidanhogan.com/docs/saor_billiontc08.pdf">ontology hijacking</a>.<br/>
                 The <code>vocab</code> term should also be used in place of a class reference; the effect is that the term will <em>also</em> appear on the top level
                 scope of the <code>@context</code>, and not only in the scoped contexts.
+                <br/>
+                This key is ignored if the <code>simplified</code> value is set to <code>true</code> in the <code>json_ld</code> block.
             </td>
             <td>No</td>
         </tr>

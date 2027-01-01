@@ -5,6 +5,7 @@ This list does not include all the tiny, e.g., editorial changes, only the chang
 ## Version 1.14.0
 
 - Added the property context feature: referencing an external context for that property instead of, or additional to, a full blown property scope context. See https://github.com/w3c/yml2vocab/issues/64.
+- Introduced the `simplified` flag to affect the generated context. See https://github.com/w3c/yml2vocab/issues/70.
 
 ## Version 1.13.1
 

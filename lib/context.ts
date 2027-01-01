@@ -48,16 +48,16 @@ export function toContext(vocab: Vocab): string {
         const baseUrl = prefix_url(property.prefix, vocab);
         const url = `${baseUrl}${property.id}`;
 
-        let output: Context | string = {}
+        let output: Context | string = {};
 
         // There is a major branch here depending on whether the property should create its own
         // property scope context, or whether it should simple be defined within its own
         // class context.
-        if (property.property_scope !== undefined && RDFTermFactory.isClass(property.property_scope)) {
+        if (global.ctx_simplified === false && property.property_scope !== undefined && RDFTermFactory.isClass(property.property_scope)) {
             const property_scoped_context = classContext(property.property_scope);
             if (typeof property_scoped_context === "string") {
                 // the incoming string is the class id, should be ignored
-                output = { "@id" : url }
+                output = { "@id": url };
             } else {
                 // If a property context references are also defined, it has to be added
                 // to the final structure, alongside the property scoped context
@@ -77,13 +77,13 @@ export function toContext(vocab: Vocab): string {
                 property_scoped_context["@id"] = url;
                 output = property_scoped_context;
             }
-        } else if (property.property_context.length !== 0) {
+        } else if (global.ctx_simplified === false && property.property_context.length !== 0) {
             output = {
                 "@context": property.property_context.length === 1 ? property.property_context[0] : property.property_context,
                 "@id": url,
             };
         } else {
-            output = { "@id" : url };
+            output = { "@id": url };
             if (forClass && RDFTermFactory.includesCurie(property.type, "owl:ObjectProperty")) {
                 output["@type"] = "@id";
             }
@@ -107,7 +107,9 @@ export function toContext(vocab: Vocab): string {
                         } else if (curie === "rdf:JSON") {
                             output["@type"] = "@json";
                             break;
-                        } else if (["rdf:HTML", "rdf:XMLLiteral", "rdf:PlainLiteral", "rdf:langString", "rdf:dirLangString"].includes(curie)) {
+                        } else if (
+                            ["rdf:HTML", "rdf:XMLLiteral", "rdf:PlainLiteral", "rdf:langString", "rdf:dirLangString"].includes(curie)
+                        ) {
                             output["@type"] = rangeTerm.url;
                             break;
                         } else if (RDFTermFactory.includesCurie(property.type, "owl:DatatypeProperty")) {
@@ -130,28 +132,30 @@ export function toContext(vocab: Vocab): string {
                 }
 
                 // Looking for individuals that are supposed to get here
-                for (const individual of vocab.individuals) {
-                    // this term was specifically flagged not to be added to a context
-                    if (individual.context.length === 0) continue;
-                    if (individual.scope !== undefined) {
-                        if (RDFTermFactory.includesTerm(individual.scope, property)) {
-                            output[individual.known_as ?? individual.id] = `${individual.url}`;
-                            property_individuals.add(individual.id); // This is a set, duplications are fine.
+                if (global.ctx_simplified === false) {
+                    for (const individual of vocab.individuals) {
+                        // this term was specifically flagged not to be added to a context
+                        if (individual.context.length === 0) continue;
+                        if (individual.scope !== undefined) {
+                            if (RDFTermFactory.includesTerm(individual.scope, property)) {
+                                output[individual.known_as ?? individual.id] = `${individual.url}`;
+                                property_individuals.add(individual.id); // This is a set, duplications are fine.
+                            }
                         }
                     }
-                }
 
-                // There is a special treatment to generate additional statements
-                // when the values of the range are restricted.
-                // Thanks to Pierre-Antoine Champin for this tricky representation of the constraints.
-                if (property.one_of?.length > 0 && !property.dataset) {
-                    const mappings = property.one_of.map((term) => [term.id, term.url]);
-                    if (!property.open_enumeration) {
-                        mappings.push(["@vocab", `${global.vocab_prefix}:INVALID_VALUE:`]);
+                    // There is a special treatment to generate additional statements
+                    // when the values of the range are restricted.
+                    // Thanks to Pierre-Antoine Champin for this tricky representation of the constraints.
+                    if (property.one_of?.length > 0 && !property.dataset) {
+                        const mappings = property.one_of.map((term) => [term.id, term.url]);
+                        if (!property.open_enumeration) {
+                            mappings.push(["@vocab", `${global.vocab_prefix}:INVALID_VALUE:`]);
+                        }
+                        // Note that this may overwrite earlier values...
+                        output["@type"] = "@vocab";
+                        output["@context"] = Object.fromEntries(mappings);
                     }
-                    // Note that this may overwrite earlier values...
-                    output["@type"] = "@vocab";
-                    output["@context"] = Object.fromEntries(mappings);
                 }
 
                 if (property.dataset) {
@@ -166,7 +170,7 @@ export function toContext(vocab: Vocab): string {
                 }
             } else {
                 if (property.container === Container.language) {
-                    output["@container"] = "@language"
+                    output["@container"] = "@language";
                 }
             }
         }
@@ -182,48 +186,58 @@ export function toContext(vocab: Vocab): string {
         const base_url = cl.prefix ? prefix_url(cl.prefix, vocab) : global.vocab_url;
         const url = `${base_url}${cl.id}`;
 
-        // Create an embedded context for the class
-        // starting with the preamble and the final URL for the class
-        const embedded: Context = ((): Context => {
-            if (global.protected === undefined || global.protected === true) {
-                return {
-                    ...preamble,
-                    ...global.aliases,
-                };
-            } else {
-                return {
-                    ...preamble,
-                };
-            }
-        })();
+        if (global.ctx_simplified === true) {
+            return url;
+        } else {
+            // All the rest is devoted to embedded contexts, which should be ignored
+            // if the context is set to be simple
 
-        // Get all the properties that have this class in its domain or scope
-        const addProperty = (prop: RDFProperty): void => {
-            // bingo, this property can be added here
-            embedded[prop.known_as ?? prop.id] = propertyContext(prop);
-            // class_properties is a Set, so duplication is avoided
-            class_properties.add(prop.id);
-        };
+            // Create an embedded context for the class
+            // starting with the preamble and the final URL for the class
+            const embedded: Context = ((): Context => {
+                if (global.protected === undefined || global.protected === true) {
+                    return {
+                        ...preamble,
+                        ...global.aliases,
+                    };
+                } else {
+                    return {
+                        ...preamble,
+                    };
+                }
+            })();
 
-        let propertyAdded = false;
-        for (const prop of vocab.properties) {
-            if (prop.context.length === 0) continue;
-            if (prop.domain) {
-                if (RDFTermFactory.includesTerm(prop.domain, cl)) {
-                    addProperty(prop);
-                    propertyAdded = true;
+            // Get all the properties that have this class in its domain or scope
+            const addProperty = (prop: RDFProperty): void => {
+                // bingo, this property can be added here
+                embedded[prop.known_as ?? prop.id] = propertyContext(prop);
+                // class_properties is a Set, so duplication is avoided
+                class_properties.add(prop.id);
+            };
+
+            // This cycle is gather properties that are added to
+            // embedded class contexts, which should be skipped
+            // if the context is supposed to be simple
+            let propertyAdded = false;
+            for (const prop of vocab.properties) {
+                if (prop.context.length === 0) continue;
+                if (prop.domain) {
+                    if (RDFTermFactory.includesTerm(prop.domain, cl)) {
+                        addProperty(prop);
+                        propertyAdded = true;
+                    }
+                }
+                if (prop.scope) {
+                    if (RDFTermFactory.includesTerm(prop.scope, cl)) {
+                        addProperty(prop);
+                        propertyAdded = true;
+                    }
                 }
             }
-            if (prop.scope) {
-                if (RDFTermFactory.includesTerm(prop.scope, cl)) {
-                    addProperty(prop);
-                    propertyAdded = true;
-                }
-            }
+
+            // If no properties are added, then the embedded context is unnecessary
+            return propertyAdded ? { "@id": url, "@context": embedded } : url;
         }
-
-        // If no properties are added, then the embedded context is unnecessary
-        return propertyAdded ? { "@id": url, "@context": embedded } : url;
     };
 
     // --------------------------------------------
@@ -254,20 +268,21 @@ export function toContext(vocab: Vocab): string {
 
     // Set of properties that are "handled" as parts of embedded contexts of classes.
     // This is used to avoid repeating the properties at the top level
+    // Note that if the context is set to be simple, this set
+    // remains empty all along.
     const class_properties: Set<string> = new Set();
 
     // Set of individuals that are "handled" as parts of embedded contexts of properties.
     // This is used to avoid repeating the properties at the top level
+    // Note that if the context is set to be simple, this set
+    // remains empty all along.
     const property_individuals: Set<string> = new Set();
-
 
     // Add the classes; note that this will also cover the mapping of
     // all properties whose domain include a top level class
     for (const cl of vocab.classes) {
         // this term was specifically flagged not to be added to a context
         if (cl.context.length === 0) continue;
-
-        // If no properties are added, then the embedded context is unnecessary
         top_level[cl.known_as ?? cl.id] = classContext(cl);
     }
 
@@ -276,6 +291,7 @@ export function toContext(vocab: Vocab): string {
     for (const prop of vocab.properties) {
         // this term was specifically flagged not to be added to a context
         if (prop.context.length === 0) continue;
+        // When the context is set to be simple, the second term will be true
         if (prop.top_scope === true || !class_properties.has(prop.id)) {
             top_level[prop.known_as ?? prop.id] = propertyContext(prop /*, false*/);
         }
@@ -285,6 +301,7 @@ export function toContext(vocab: Vocab): string {
     for (const individual of vocab.individuals) {
         // this term was specifically flagged not to be added to a context
         if (individual.context.length === 0) continue;
+        // When the context is set to be simple, the second term will be true
         if (individual.top_scope === true || !property_individuals.has(individual.id)) {
             top_level[individual.known_as ?? individual.id] = `${individual.url}`;
         }
@@ -310,7 +327,7 @@ export function toContext(vocab: Vocab): string {
 
     // Done... just turn the result into bona fide (and readable) json
 
-    const final_jsonld: string = (():string => {
+    const final_jsonld: string = ((): string => {
         // this is really a defense against typechecking; in reality
         // jcs is never undefined...
         const jcs = canonicalize({ "@context": final_context });

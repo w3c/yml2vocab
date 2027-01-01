@@ -996,8 +996,9 @@ export function getData(vocab_source: string): Vocab {
         global.import = global.import.concat(vocab.json_ld.import);
     }
 
-    global.set_vocab = vocab.json_ld?.set_vocab ?? false;
-    global.protected = vocab.json_ld?.protected ?? true;
+    global.set_vocab      = vocab.json_ld?.set_vocab ?? false;
+    global.protected      = vocab.json_ld?.protected ?? true;
+    global.ctx_simplified = vocab.json_ld?.simplified ?? false;
 
     /*********************************************************************************************/
     // The mermaid settings are also for global space only

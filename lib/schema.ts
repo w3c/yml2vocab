@@ -85,6 +85,9 @@ const vocabSchema = `{
                 "set_vocab" : {
                     "type" : "boolean"
                 },
+                "simplified" : {
+                    "type" : "boolean"
+                },
                 "protected" : {
                     "type" : "boolean"
                 },
